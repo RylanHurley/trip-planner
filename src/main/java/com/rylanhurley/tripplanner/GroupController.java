@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 @Controller
 public class GroupController {
+    private static final int MAX_TARGET_SIZE = 100;
     private final TripGroupRepository groupRepository;
     private final TripRepository tripRepository;
     private final CostItemRepository costItemRepository;
@@ -78,7 +79,7 @@ public class GroupController {
         if (!group.isOrganizer(org)) { return "redirect:/g/" + token; }
         String back = "redirect:/g/" + token + "?org=" + org;
         if(endDate.isBefore(startDate)) {return back;}
-        if (name.isBlank() || name.length() > 50 || targetSize < 1 || commitDeadline.isAfter(startDate)) {
+        if (name.isBlank() || name.length() > 50 || targetSize < 1 || targetSize > MAX_TARGET_SIZE || commitDeadline.isAfter(startDate)) {
             return back;
         }
         if(startDate.isBefore(LocalDate.now())) {return back;}
@@ -111,13 +112,14 @@ public class GroupController {
         model.addAttribute("commitOpen", trip.isCommitOpen(LocalDate.now()));
         model.addAttribute("tripOn", trip.isOn(participants.size()));
         model.addAttribute("perPersonAtTarget", CostCalculator.perPerson(costs, trip.getTargetSize()));
-        if (!participants.isEmpty()) {
         model.addAttribute("sharesAtTarget", CostCalculator.shares(costs, trip.getTargetSize()));
+        if (!participants.isEmpty()) {
             model.addAttribute("perPersonNow", CostCalculator.perPerson(costs, participants.size()));
-        }
             model.addAttribute("sharesNow", CostCalculator.shares(costs, participants.size()));
+        }
         Map<Integer, BigDecimal> priceTable = new LinkedHashMap<>();
-        for (int people = 1; people <= trip.getTargetSize() + 2; people++) {
+        int maxPeople = Math.min(trip.getTargetSize(), MAX_TARGET_SIZE) + 2;
+        for (int people = 1; people <= maxPeople; people++) {
             priceTable.put(people, CostCalculator.perPerson(costs, people));
         }
         model.addAttribute("priceTable", priceTable);
