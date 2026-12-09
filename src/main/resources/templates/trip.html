@@ -12,11 +12,11 @@
 <body>
 <header class="brand"><a th:href="'/g/' + ${group.inviteToken} + ${orgQuery}" th:text="${group.name}">Group</a></header>
 <main>
-<h1 th:text="${trip.name}">Trip name</h1>
-<p class="muted">
-    <span th:text="${#temporals.format(trip.startDate, 'MMM d')}">start</span> to
+<p class="kicker">
+    <span th:text="${#temporals.format(trip.startDate, 'MMM d')}">start</span> &rarr;
     <span th:text="${#temporals.format(trip.endDate, 'MMM d, yyyy')}">end</span>
 </p>
+<h1 th:text="${trip.name}">Trip name</h1>
 <div class="status">
     <span th:if="${tripOn}" class="on">The trip is on!</span>
     <span th:if="${!tripOn and !commitOpen}" class="closed">Commits closed. Didn't hit the target.</span>
@@ -59,7 +59,7 @@
 </form>
 
 <div class="pay-card">
-    <p class="muted small">Each person pays, with <span th:text="${trip.targetSize}">0</span> people</p>
+    <p class="pass-label">Each person pays &middot; with <span th:text="${trip.targetSize}">0</span> people</p>
     <details class="share-breakdown" id="share-target">
         <summary class="pay-big">$<span th:text="${perPersonAtTarget}">0.00</span> <span class="muted small">tap for breakdown</span></summary>
         <ul class="share-list small">
