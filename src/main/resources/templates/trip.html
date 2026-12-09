@@ -60,8 +60,18 @@
 
 <div class="pay-card">
     <p class="muted small">Each person pays, with <span th:text="${trip.targetSize}">0</span> people</p>
-    <p class="pay-big">$<span th:text="${perPersonAtTarget}">0.00</span></p>
-    <p class="small" th:if="${perPersonNow != null}">With the <span th:text="${participants.size()}">0</span> in now: <strong>$<span th:text="${perPersonNow}">0.00</span></strong></p>
+    <details class="share-breakdown" id="share-target">
+        <summary class="pay-big">$<span th:text="${perPersonAtTarget}">0.00</span></summary>
+        <ul class="share-list small">
+            <li th:each="s : ${sharesAtTarget}"><span th:text="${s.name}">Item</span> <span>$<span th:text="${s.amount}">0.00</span></span></li>
+        </ul>
+    </details>
+    <details class="share-breakdown" id="share-now" th:if="${perPersonNow != null}">
+        <summary class="small">With the <span th:text="${participants.size()}">0</span> in now: <strong>$<span th:text="${perPersonNow}">0.00</span></strong></summary>
+        <ul class="share-list small">
+            <li th:each="s : ${sharesNow}"><span th:text="${s.name}">Item</span> <span>$<span th:text="${s.amount}">0.00</span></span></li>
+        </ul>
+    </details>
 </div>
 <details class="card">
     <summary>See the price at every group size</summary>

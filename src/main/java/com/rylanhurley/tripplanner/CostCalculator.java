@@ -27,4 +27,38 @@ BigDecimal b=BigDecimal.valueOf(people);
         BigDecimal total=eachTotal.add(splitTotal.divide(b,2, RoundingMode.HALF_UP));
         return total;
     }
+
+    /** One cost item's share for one person. */
+    public record Share(String name, BigDecimal amount, SplitType splitType) {}
+
+    /**
+     * Each item's share for one person. Shares always add up to perPerson():
+     * any rounding cent is put on the last split item.
+     */
+    public static List<Share> shares(List<CostItem> costs, int people) {
+        BigDecimal total = perPerson(costs, people);
+        BigDecimal b = BigDecimal.valueOf(people);
+        List<Share> out = new java.util.ArrayList<>();
+        BigDecimal sum = BigDecimal.ZERO;
+        int lastSplit = -1;
+        for (CostItem cost : costs) {
+            BigDecimal share;
+            if (cost.getSplitType() == SplitType.SPLIT) {
+                share = cost.getAmount().divide(b, 2, RoundingMode.HALF_UP);
+                lastSplit = out.size();
+            } else if (cost.getSplitType() == SplitType.EACH) {
+                share = cost.getAmount();
+            } else {
+                continue;
+            }
+            sum = sum.add(share);
+            out.add(new Share(cost.getName(), share, cost.getSplitType()));
+        }
+        BigDecimal diff = total.subtract(sum);
+        if (diff.signum() != 0 && lastSplit >= 0) {
+            Share l = out.get(lastSplit);
+            out.set(lastSplit, new Share(l.name(), l.amount().add(diff), l.splitType()));
+        }
+        return out;
     }
+}

@@ -240,3 +240,7 @@ button.secondary:hover { background: transparent; text-decoration: underline; }
     .remove-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
     .remove-list li:last-child { border-bottom: 0; }
 }
+
+.share-breakdown summary { cursor: pointer; }
+.share-list { list-style: none; padding: 0; margin: .5rem 0 0; }
+.share-list li { display: flex; justify-content: space-between; padding: .15rem 0; }

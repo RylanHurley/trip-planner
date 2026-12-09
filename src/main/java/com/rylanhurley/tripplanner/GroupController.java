@@ -112,8 +112,10 @@ public class GroupController {
         model.addAttribute("tripOn", trip.isOn(participants.size()));
         model.addAttribute("perPersonAtTarget", CostCalculator.perPerson(costs, trip.getTargetSize()));
         if (!participants.isEmpty()) {
+        model.addAttribute("sharesAtTarget", CostCalculator.shares(costs, trip.getTargetSize()));
             model.addAttribute("perPersonNow", CostCalculator.perPerson(costs, participants.size()));
         }
+            model.addAttribute("sharesNow", CostCalculator.shares(costs, participants.size()));
         Map<Integer, BigDecimal> priceTable = new LinkedHashMap<>();
         for (int people = 1; people <= trip.getTargetSize() + 2; people++) {
             priceTable.put(people, CostCalculator.perPerson(costs, people));
