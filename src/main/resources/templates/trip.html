@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <title th:text="${trip.name}">Trip</title>
 </head>
@@ -61,7 +61,7 @@
 <div class="pay-card">
     <p class="muted small">Each person pays, with <span th:text="${trip.targetSize}">0</span> people</p>
     <details class="share-breakdown" id="share-target">
-        <summary class="pay-big">$<span th:text="${perPersonAtTarget}">0.00</span></summary>
+        <summary class="pay-big">$<span th:text="${perPersonAtTarget}">0.00</span> <span class="muted small">tap for breakdown</span></summary>
         <ul class="share-list small">
             <li th:each="s : ${sharesAtTarget}"><span th:text="${s.name}">Item</span> <span>$<span th:text="${s.amount}">0.00</span></span></li>
         </ul>

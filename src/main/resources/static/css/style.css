@@ -1,33 +1,36 @@
-/* Trip Planner: quiet, typographic, one accent color. Mobile first. */
+/* Trip Planner: guidebook feel. Warm paper, terracotta accent, Fraunces for the big moments (headings, the price). Mobile first. */
 :root {
     color-scheme: light dark;
-    --bg: #f5f5f7;
-    --surface: #ffffff;
-    --field: #f5f5f7;
-    --text: #1d1d1f;
-    --secondary: #6e6e73;
-    --hairline: rgba(0, 0, 0, 0.09);
-    --accent: #0071e3;
-    --button: #0071e3;
-    --button-hover: #0077ed;
+    --bg: #f6f0e6;
+    --surface: #fffaf2;
+    --field: #f1e8d8;
+    --text: #2a2118;
+    --secondary: #6b5d4d;
+    --hairline: rgba(60, 40, 20, 0.14);
+    --accent: #b84a26;
+    --button: #b84a26;
+    --button-hover: #a03f1f;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
     --on-accent: #ffffff;
     --good: #1d7d3f;
     --bad: #c4291c;
-    --bar: rgba(245, 245, 247, 0.72);
+    --bar: rgba(246, 240, 230, 0.78);
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --bg: #000000;
-        --surface: #1c1c1e;
-        --field: #2c2c2e;
-        --text: #f5f5f7;
-        --secondary: #a1a1a6;
-        --hairline: rgba(255, 255, 255, 0.12);
-        --accent: #2997ff;
-            --good: #30d158;
+        --bg: #17120e;
+        --surface: #231c16;
+        --field: #302820;
+        --text: #f4ece0;
+        --secondary: #b3a591;
+        --hairline: rgba(255, 240, 220, 0.14);
+        --accent: #f0905f;
+        --button: #c4552d;
+        --button-hover: #d4623a;
+        --good: #30d158;
         --bad: #ff6961;
-        --bar: rgba(0, 0, 0, 0.72);
+        --bar: rgba(23, 18, 14, 0.78);
     }
 }
 
@@ -37,7 +40,7 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     font-size: 17px;
     line-height: 1.47;
     letter-spacing: -0.011em;
@@ -67,18 +70,20 @@ main {
 .brand a { color: var(--text); text-decoration: none; }
 
 h1 {
+    font-family: var(--display);
     font-size: 40px;
     line-height: 1.08;
     font-weight: 600;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.02em;
     margin: 0 0 8px;
 }
 @media (min-width: 600px) { h1 { font-size: 56px; } }
 
 h2 {
+    font-family: var(--display);
     font-size: 24px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     margin: 44px 0 12px;
 }
 
@@ -162,10 +167,11 @@ progress::-moz-progress-bar { background: var(--accent); }
 /* The number is the hero */
 .pay-card { text-align: center; padding: 48px 0 24px; }
 .pay-big {
+    font-family: var(--display);
     font-size: 72px;
     font-weight: 700;
     line-height: 1.05;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.02em;
     margin: 4px 0 8px;
     font-variant-numeric: tabular-nums;
 }
@@ -232,14 +238,15 @@ button.secondary:hover { background: transparent; text-decoration: underline; }
 
 @media (prefers-reduced-motion: reduce) {
     button, .button { transition: none; }
-    .edit-cost { margin-top: 8px; }
-    .edit-cost form { padding: 12px 0 0; background: transparent; }
-    .me-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .plain-form { padding: 0; margin: 0; background: transparent; display: block; }
-    .remove-list { margin-top: 10px; }
-    .remove-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
-    .remove-list li:last-child { border-bottom: 0; }
 }
+
+.edit-cost { margin-top: 8px; }
+.edit-cost form { padding: 12px 0 0; background: transparent; }
+.me-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.plain-form { padding: 0; margin: 0; background: transparent; display: block; }
+.remove-list { margin-top: 10px; }
+.remove-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+.remove-list li:last-child { border-bottom: 0; }
 
 .share-breakdown summary { cursor: pointer; }
 .share-list { list-style: none; padding: 0; margin: .5rem 0 0; }
