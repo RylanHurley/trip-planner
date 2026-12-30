@@ -29,18 +29,15 @@ Java 21 · Spring Boot · Spring MVC + Thymeleaf · Spring Data JPA / Hibernate 
 - **Testable time.** `Trip.isCommitOpen(LocalDate today)` takes the date as a parameter instead of calling `LocalDate.now()` inside, so a plain unit test can check the deadline day exactly.
 - **Secrets stay out of Git.** Production database settings come from environment variables (`application-prod.properties`).
 
-## Users and what I wrote myself
+## Who uses it
 
-**Who uses it (as of Dec 10, 2026)**
-- Two friends have used it to plan real trips, and I use it too. No strangers yet.
-- A friend asked to see what each person pays per cost item, so clicking a person's total now shows the breakdown (commit 6d49c76, Dec 9).
+As of Dec 10, 2026:
+- Two friends have used it to plan real trips, and I use it too.
+- A friend asked to see what each person pays per cost item, so clicking a person's total now shows the breakdown.
 
-**How it was built**
-- Built with Claude Code. Claude wrote most of the code, Docker setup, CI, and the price table.
-- I came up with the idea and made the product decisions (private invite links with no accounts, split vs. each costs), set up the Render and Neon accounts and deployed it, tested it, and found bugs.
-- Code I wrote with little help: `spotsLeft`, past-date rejection, `costCount`, and a merge-conflict fix. Code I wrote with heavy help: `perPerson`, the JSON endpoint, edit cost, join/leave.
-- I'm rebuilding pieces from a blank file to learn them.
-- Tests: 31 JUnit and MockMvc tests (counted Dec 10); many were written by Claude.
+## Tests
+
+31 JUnit and MockMvc tests. GitHub Actions runs them and builds the Docker image on every push and pull request.
 
 ## Run it locally
 ```bash
